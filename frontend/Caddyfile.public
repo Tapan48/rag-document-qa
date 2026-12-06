@@ -46,3 +46,10 @@ event-ticket-booking.duckdns.org {
 		}
 	}
 }
+
+# Stock screener: its API and dashboard containers join ticket-edge as screener-api / screener-web.
+stock-screener-tapan.duckdns.org {
+	@backend path /api/* /ws/* /health
+	reverse_proxy @backend screener-api:8000
+	reverse_proxy screener-web:3000
+}
